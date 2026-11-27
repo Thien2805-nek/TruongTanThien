@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -7,10 +8,195 @@
 
     <title>Trang chủ</title>
 
-    <link rel="stylesheet" href="Main.css">
+    <link rel="stylesheet" href="index.css">
+
+    <script>
+        // =========================
+        // SETTINGS MENU
+        // =========================
+
+        function toggleSettings() {
+            document.getElementById("settingsMenu").classList.toggle("show");
+        }
+
+        // =========================
+        // LOG OUT
+        // =========================
+
+        function logout() {
+            if (confirm("Bạn có chắc chắn muốn đăng xuất?")) {
+                localStorage.removeItem("currentUser");
+
+                alert("Đăng xuất thành công!");
+
+                window.location.href = "Signin.html";
+            }
+        }
+
+        // =========================
+        // OPEN PROFILE
+        // =========================
+
+        function openProfile() {
+            const currentUser = JSON.parse(
+                localStorage.getItem("currentUser")
+            );
+
+            const users = JSON.parse(
+                localStorage.getItem("users")
+            ) || [];
+
+            if (!currentUser) {
+                alert("Please log in first!");
+                return;
+            }
+
+            const user = users.find(
+                u => u.email === currentUser.email
+            );
+
+            if (!user) {
+                alert("Account not found!");
+                return;
+            }
+
+            document.getElementById("profileName").value = user.name;
+            document.getElementById("profileEmail").value = user.email;
+            document.getElementById("profilePassword").value = user.password;
+
+            document.getElementById("profilePassword").type = "password";
+
+            document.getElementById("changePasswordForm").style.display = "none";
+
+            document.getElementById("newPassword").value = "";
+            document.getElementById("confirmPassword").value = "";
+
+            document.getElementById("profileOverlay").classList.add("show");
+
+            document.getElementById("settingsMenu").classList.remove("show");
+        }
+
+        // =========================
+        // SHOW PASSWORD FORM
+        // =========================
+
+        function showPasswordForm() {
+            document.getElementById("changePasswordForm").style.display = "block";
+        }
+
+        // =========================
+        // SHOW / HIDE PASSWORD
+        // =========================
+
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "🙈";
+            } else {
+                input.type = "password";
+                button.textContent = "👁";
+            }
+        }
+
+        // =========================
+        // SAVE NEW PASSWORD
+        // =========================
+
+        function saveNewPassword() {
+            const currentUser = JSON.parse(
+                localStorage.getItem("currentUser")
+            );
+
+            let users = JSON.parse(
+                localStorage.getItem("users")
+            ) || [];
+
+            if (!currentUser) {
+                alert("Please log in first!");
+                return;
+            }
+
+            const newPassword = document.getElementById("newPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (!newPassword || !confirmPassword) {
+                alert("Please fill in both password fields!");
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                alert("Password must contain at least 6 characters!");
+                return;
+            }
+
+            const userIndex = users.findIndex(
+                u => u.email === currentUser.email
+            );
+
+            if (userIndex === -1) {
+                alert("Account not found!");
+                return;
+            }
+
+            users[userIndex].password = newPassword;
+
+            localStorage.setItem("users", JSON.stringify(users));
+
+            alert("Password changed successfully!");
+
+            document.getElementById("profilePassword").value = newPassword;
+            document.getElementById("profilePassword").type = "password";
+
+            document.getElementById("newPassword").value = "";
+            document.getElementById("confirmPassword").value = "";
+
+            document.getElementById("changePasswordForm").style.display = "none";
+        }
+
+        // =========================
+        // CLOSE PROFILE
+        // =========================
+
+        function closeProfile() {
+            document.getElementById("profileOverlay").classList.remove("show");
+        }
+    </script>
 </head>
 
 <body>
+
+    <!-- ================= SETTINGS ================= -->
+
+    <div class="settings">
+
+        <button type="button" class="settings-btn"
+            onclick="toggleSettings()">
+            ⚙
+        </button>
+
+        <div class="settings-menu" id="settingsMenu">
+
+            <p>Settings</p>
+
+            <button type="button" onclick="openProfile()">
+                👤 Edit Profile
+            </button>
+
+            <button type="button" onclick="logout()">
+                ↪ Log out
+            </button>
+
+        </div>
+
+    </div>
+
 
     <!-- ================= NAVBAR ================= -->
 
@@ -31,9 +217,7 @@
             </li>
 
             <li>
-                <a href="contact.html">
-                    Khác
-                </a>
+                <a href="contact.html">Khác</a>
             </li>
 
         </ul>
@@ -56,22 +240,103 @@
 
     <div class="container">
 
-<a href="Main-lop6.html" class="box">
-    Lớp 6
-</a>
+        <a href="Main-lop6.html" class="box">
+            Lớp 6
+        </a>
+
+        <a href="Main-lop7.html" class="box">
+            Lớp 7
+        </a>
+
+    </div>
 
 
-<a href="Main-lop7.html" class="box">
-    Lớp 7   
-</a>
+    <!-- ================= EDIT PROFILE ================= -->
 
-    </div><br><br><br><br><br><br><br>
+    <div class="profile-overlay" id="profileOverlay">
+
+        <div class="profile-box">
+
+            <h2>Edit Profile</h2>
+
+            <label>Name</label>
+
+            <input type="text" id="profileName" readonly>
 
 
-    <!-- ================= LIÊN HỆ ================= -->
+            <label>Email</label>
+
+            <input type="email" id="profileEmail" readonly>
 
 
+            <label>Password</label>
+
+            <div class="password-wrapper">
+
+                <input type="password" id="profilePassword" readonly>
+
+                <button type="button" class="eye-btn"
+                    onclick="togglePassword('profilePassword', this)">
+                    👁
+                </button>
+
+            </div>
+
+
+            <button type="button" class="change-password-btn"
+                onclick="showPasswordForm()">
+                Change Password
+            </button>
+
+
+            <!-- CHANGE PASSWORD FORM -->
+
+            <div id="changePasswordForm" style="display: none;">
+
+                <label>New Password</label>
+
+                <div class="password-wrapper">
+
+                    <input type="password" id="newPassword">
+
+                    <button type="button" class="eye-btn"
+                        onclick="togglePassword('newPassword', this)">
+                        👁
+                    </button>
+
+                </div>
+
+
+                <label>Confirm New Password</label>
+
+                <div class="password-wrapper">
+
+                    <input type="password" id="confirmPassword">
+
+                    <button type="button" class="eye-btn"
+                        onclick="togglePassword('confirmPassword', this)">
+                        👁
+                    </button>
+
+                </div>
+
+
+                <button type="button" class="save-password-btn"
+                    onclick="saveNewPassword()">
+                    Save Password
+                </button>
+
+            </div>
+
+
+            <button type="button" class="cancel-btn"
+                onclick="closeProfile()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
 
 </body>
-
 </html>
