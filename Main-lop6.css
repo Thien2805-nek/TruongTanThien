@@ -21,7 +21,7 @@ body::before {
     background-size: cover;
     background-repeat: no-repeat;
 
-    opacity: 0.4;
+    opacity: 0.25;
     z-index: -1;
 
     transition: background-image 1s;
@@ -121,7 +121,11 @@ input:hover {
     width: 50%;
     text-align: justify;
     font-size: 25px;
-    font-family: "Trebuchet MS", sans-serif;
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+}
+
+input, button, textarea {
+    font-family: inherit;
 }
 
 .content img {
@@ -543,4 +547,11 @@ button {
         width: 80px;
         height: 80px;
     }
+}
+body {
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+}
+
+input, button, textarea {
+    font-family: inherit;
 }

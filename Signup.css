@@ -107,3 +107,10 @@ button:hover{
 a{
     font-size: 20px;
 }
+body {
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+}
+
+input, button, textarea {
+    font-family: inherit;
+}

@@ -28,7 +28,7 @@ body::before {
     background-size: cover;
     background-repeat: no-repeat;
 
-    opacity: 0.4;
+    opacity: 0.25;
     z-index: -1;
 
     transition: background-image 1s;
@@ -572,4 +572,11 @@ a {
     .profile-box {
         width: 350px;
     }
+}
+body {
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+}
+
+input, button, textarea {
+    font-family: inherit;
 }

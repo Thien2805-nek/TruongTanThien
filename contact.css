@@ -19,7 +19,7 @@ body::before{
     background-size: cover;
     background-repeat: no-repeat;
 
-    opacity: 0.4;
+    opacity: 0.25;
     z-index: -1;
 
     transition: background-image 1s;
@@ -99,8 +99,10 @@ input[type="button"]{
     margin-top: 30px;
 }
 .box img{
-    width:500px;
-    height: 325px;
+    width: 350px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
 }
 
 .content{
@@ -481,4 +483,11 @@ a{
 
 h1{
     font-size: 75px;
+}
+body {
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+}
+
+input, button, textarea {
+    font-family: inherit;
 }

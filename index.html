@@ -9,7 +9,9 @@
     <title>Trang chủ</title>
 
     <link rel="stylesheet" href="index.css">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
     <script>
         // =========================
         // SETTINGS MENU
@@ -168,6 +170,19 @@
             document.getElementById("profileOverlay").classList.remove("show");
         }
     </script>
+
+    <script>
+    // Chưa đăng nhập thì chuyển sang trang đăng ký / đăng nhập
+    if (!localStorage.getItem("currentUser")) {
+        const users = JSON.parse(localStorage.getItem("users")) || [];
+
+        if (users.length === 0) {
+            window.location.replace("Signup.html");
+        } else {
+            window.location.replace("Signin.html");
+        }
+    }
+</script>
 </head>
 
 <body>
