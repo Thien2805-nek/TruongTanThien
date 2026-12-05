@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Lop6 2014</title>
+    <link rel="stylesheet" href="Main-lop6.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        // SETTINGS MENU
+        function toggleSettings() {
+            document.getElementById("settingsMenu")
+                .classList.toggle("show");
+        }
+
+        // LOG OUT
+        function logout() {
+            if (confirm("Bạn có chắc chắn muốn đăng xuất?")) {
+                localStorage.removeItem("currentUser");
+                alert("Đăng xuất thành công!");
+                window.location.href = "Signin.html";
+            }
+        }
+
+        // OPEN PROFILE
+        function openProfile() {
+            const currentUser = JSON.parse(
+                localStorage.getItem("currentUser")
+            );
+
+            const users = JSON.parse(
+                localStorage.getItem("users")
+            ) || [];
+
+            if (!currentUser) {
+                alert("Please log in first!");
+                return;
+            }
+
+            const user = users.find(
+                u => u.email === currentUser.email
+            );
+
+            if (!user) {
+                alert("Account not found!");
+                return;
+            }
+
+            document.getElementById("profileName").value = user.name;
+            document.getElementById("profileEmail").value = user.email;
+
+            document.getElementById("profilePassword").value = user.password;
+            document.getElementById("profilePassword").type = "password";
+
+            document.getElementById("changePasswordForm").style.display = "none";
+
+            document.getElementById("newPassword").value = "";
+            document.getElementById("confirmPassword").value = "";
+
+            document.getElementById("profileOverlay").classList.add("show");
+            document.getElementById("settingsMenu").classList.remove("show");
+        }
+
+        // SHOW PASSWORD FORM
+        function showPasswordForm() {
+            document.getElementById("changePasswordForm")
+                .style.display = "block";
+        }
+
+        // SHOW / HIDE PASSWORD
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "🙈";
+            } else {
+                input.type = "password";
+                button.textContent = "👁";
+            }
+        }
+
+        // SAVE NEW PASSWORD
+        function saveNewPassword() {
+            const currentUser = JSON.parse(
+                localStorage.getItem("currentUser")
+            );
+
+            let users = JSON.parse(
+                localStorage.getItem("users")
+            ) || [];
+
+            if (!currentUser) {
+                alert("Please log in first!");
+                return;
+            }
+
+            const newPassword =
+                document.getElementById("newPassword").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            if (!newPassword || !confirmPassword) {
+                alert("Please fill in both password fields!");
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                alert("Password must contain at least 6 characters!");
+                return;
+            }
+
+            const userIndex = users.findIndex(
+                u => u.email === currentUser.email
+            );
+
+            if (userIndex === -1) {
+                alert("Account not found!");
+                return;
+            }
+
+            users[userIndex].password = newPassword;
+
+            localStorage.setItem(
+                "users",
+                JSON.stringify(users)
+            );
+
+            alert("Password changed successfully!");
+
+            document.getElementById("profilePassword").value = newPassword;
+            document.getElementById("profilePassword").type = "password";
+
+            document.getElementById("newPassword").value = "";
+            document.getElementById("confirmPassword").value = "";
+
+            document.getElementById("changePasswordForm").style.display = "none";
+        }
+
+        // CLOSE PROFILE
+        function closeProfile() {
+            document.getElementById("profileOverlay")
+                .classList.remove("show");
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <ul class="nav-menu">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="Main-lop6.html">Lớp 6</a></li>
+            <li><a href="Main-lop7.html">Lớp 7</a></li>
+            <li><a href="contact.html">Khác</a></li>
+        </ul>
+    </nav>
+
+    <!-- SETTINGS BUTTON -->
+    <div class="settings">
+
+        <button type="button" class="settings-btn"
+            onclick="toggleSettings()">
+            ⚙
+        </button>
+
+        <div class="settings-menu" id="settingsMenu">
+            <p>Settings</p>
+
+            <button type="button" onclick="openProfile()">
+                👤 Edit Profile
+            </button>
+
+            <button type="button" onclick="logout()">
+                ↪ Log out
+            </button>
+        </div>
+
+    </div>
+
+    <!-- EDIT PROFILE -->
+    <div class="profile-overlay" id="profileOverlay">
+
+        <div class="profile-box">
+
+            <h2>Edit Profile</h2>
+
+            <label>Name</label>
+            <input type="text" id="profileName" readonly>
+
+            <label>Email</label>
+            <input type="email" id="profileEmail" readonly>
+
+            <label>Password</label>
+
+            <div class="password-wrapper">
+                <input type="password" id="profilePassword" readonly>
+
+                <button type="button" class="eye-btn"
+                    onclick="togglePassword('profilePassword', this)">
+                    👁
+                </button>
+            </div>
+
+            <button type="button" class="change-password-btn"
+                onclick="showPasswordForm()">
+                Change Password
+            </button>
+
+            <!-- CHANGE PASSWORD FORM -->
+            <div id="changePasswordForm" style="display: none;">
+
+                <label>New Password</label>
+
+                <div class="password-wrapper">
+                    <input type="password" id="newPassword">
+
+                    <button type="button" class="eye-btn"
+                        onclick="togglePassword('newPassword', this)">
+                        👁
+                    </button>
+                </div>
+
+                <label>Confirm New Password</label>
+
+                <div class="password-wrapper">
+                    <input type="password" id="confirmPassword">
+
+                    <button type="button" class="eye-btn"
+                        onclick="togglePassword('confirmPassword', this)">
+                        👁
+                    </button>
+                </div>
+
+                <button type="button" class="save-password-btn"
+                    onclick="saveNewPassword()">
+                    Save Password
+                </button>
+
+            </div>
+
+            <button type="button" class="cancel-btn"
+                onclick="closeProfile()">
+                Cancel
+            </button>
+
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="logo.png" alt="Logo lớp">
+        <h1>Lớp 6</h1>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- HALLOWEEN -->
+        <div class="box halloween">
+            <h1>🎃 Halloween 🎃</h1>
+
+            <div class="content">
+                <p>
+                    Vào ngày lễ Halloween, trường học của chúng em trở nên sôi động và đầy màu sắc hơn bình thường. Các bạn học sinh được hóa trang thành nhiều nhân vật khác nhau như ma quỷ, phù thủy, siêu anh hùng và những nhân vật yêu thích khác. Mọi người cùng nhau tham gia các hoạt động vui chơi và tận hưởng không khí Halloween. Đặc biệt, các thầy cô còn chuẩn bị kẹo để tặng cho học sinh, tạo nên những khoảnh khắc vui vẻ và đáng nhớ. Ngoài ra, trường còn tổ chức hoạt động “No Backpack”, nơi học sinh có thể mang những vật dụng sáng tạo thay cho cặp sách thông thường. Ngày Halloween không chỉ mang lại niềm vui mà còn giúp thầy cô và học sinh gắn kết, tạo ra nhiều kỷ niệm đẹp bên nhau.
+                </p>
+
+                <img src="background_8.jpg" alt="Hình Halloween">
+            </div>
+        </div>
+
+        <!-- BOYS TEAM -->
+        <div class="box boys">
+            <h1>🔥 Boys Team 🔥</h1>
+
+            <div class="content">
+                <p>
+                    Mặc dù lớp chỉ có 15 bạn nam, nhưng chúng ta luôn là một nhóm đoàn kết, vui vẻ và đầy nhiệt huyết. Trong các hoạt động của lớp, từ học tập, thể thao đến các chương trình của trường, các bạn nam đều tham gia hết mình. Dù đôi lúc nghịch ngợm và hay trêu đùa nhau, nhưng khi cần, mọi người luôn sẵn sàng giúp đỡ và sát cánh bên nhau. Chính những tiếng cười, sự gắn kết và những kỷ niệm đẹp đã tạo nên một "Boys Team" tuy ít người nhưng luôn nổi bật. Chúng ta tin rằng những khoảnh khắc ấy sẽ mãi là một phần đáng nhớ của quãng đời học sinh.
+                </p>
+
+                <img src="background_7.jpg" alt="Hình boys">
+            </div>
+        </div>
+
+        <!-- CHOIR -->
+        <div class="box choir">
+            <h1>🎶 Choir 🎶</h1>
+
+            <div class="content">
+                <p>
+                    Choir là một trong những hoạt động đáng nhớ của lớp 6A9. Trong cuộc thi LSTS' Talent Contest năm học 2025–2026, chúng ta đã cùng nhau đứng trên sân khấu, cùng hát, cùng biểu diễn và tạo nên một tiết mục đầy năng lượng. Mỗi người đều có một vai trò riêng, từ hát, biểu diễn đến hỗ trợ phía sau sân khấu, nhưng tất cả đều cùng hướng đến một mục tiêu chung. Những buổi tập luyện, những lần cùng nhau sửa động tác và cả những khoảnh khắc vui vẻ đã giúp chúng ta trở nên gắn kết hơn. Có thể chúng ta không phải là những người hoàn hảo nhất, nhưng khi đứng cùng nhau trên sân khấu, 6A9 đã tạo nên một tập thể đầy tự tin, đoàn kết và đáng nhớ. 🎶
+                </p>
+
+                <img src="background_1.jpg" alt="Hình hợp xướng">
+            </div>
+        </div>
+
+        <!-- BIRTHDAY -->
+        <div class="box birthday">
+            <h1>🥳 Happy birthday! 🥳</h1>
+
+            <div class="content">
+                <p>
+                    Sinh nhật luôn là một trong những khoảnh khắc vui vẻ và đáng nhớ nhất của lớp 6A9. Mỗi khi có một thành viên đón sinh nhật, chúng ta lại cùng nhau tụ tập, chuẩn bị bánh kem, gửi những lời chúc và tạo nên thật nhiều tiếng cười. Dù chỉ là một buổi sinh nhật đơn giản trong lớp, những khoảnh khắc mọi người cùng ngồi bên nhau, chụp ảnh và vui đùa lại trở thành những kỷ niệm rất đáng trân trọng. Chiếc bánh kem không chỉ mang đến vị ngọt mà còn mang theo những lời chúc tốt đẹp dành cho người có sinh nhật. 🎂 Những khoảnh khắc như thế giúp chúng ta thêm gắn kết và khiến quãng thời gian học sinh trở nên đáng nhớ hơn. Happy Birthday to every member of 6A9! 🎉
+                </p>
+
+                <img src="background_3.jpg" alt="Hình sinh nhật">
+            </div>
+        </div>
+
+        <!-- POSTS (READ) -->
+        <div class="box posts">
+            <h1>📌 Bài đăng của lớp</h1>
+            <div id="postList" class="post-list"></div>
+        </div>
+
+        <!-- ADD CONTENT (CREATE / UPDATE) -->
+        <div class="box add">
+            <h1>Tạo thêm</h1>
+
+            <form id="postForm" class="content" novalidate>
+                <label for="title">Tựa đề</label>
+                <input type="text" id="title" placeholder="Tựa đề" maxlength="80">
+
+                <label for="information">Nội dung</label>
+                <textarea id="information" placeholder="Chia sẻ kỷ niệm của lớp..." maxlength="600"></textarea>
+
+                <label for="image">Hình ảnh</label>
+                <input type="file" id="image" accept="image/*">
+
+                <label for="code">Mật mã</label>
+                <input type="password" id="code" placeholder="Mật mã lớp">
+
+                <p id="aiStatus" class="ai-status" role="status" aria-live="polite"></p>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="post-btn">Tạo</button>
+                    <button type="button" id="cancelEdit" class="post-btn secondary" hidden>Hủy sửa</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <script src="posts.js"></script>
+
+</body>
+</html>

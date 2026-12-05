@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -318,28 +317,41 @@
             </div>
         </div>
 
-        <!-- ADD CONTENT -->
+        <!-- POSTS (READ) -->
+        <div class="box posts">
+            <h1>📌 Bài đăng của lớp</h1>
+            <div id="postList" class="post-list"></div>
+        </div>
+
+        <!-- ADD CONTENT (CREATE / UPDATE) -->
         <div class="box add">
             <h1>Tạo thêm</h1>
 
-            <div class="content">
+            <form id="postForm" class="content" novalidate>
                 <label for="title">Tựa đề</label>
-                <input type="text" id="title" placeholder="Tựa đề">
+                <input type="text" id="title" placeholder="Tựa đề" maxlength="80">
 
                 <label for="information">Nội dung</label>
-                <input type="text" id="information" placeholder="Nội dung">
+                <textarea id="information" placeholder="Chia sẻ kỷ niệm của lớp..." maxlength="600"></textarea>
 
                 <label for="image">Hình ảnh</label>
                 <input type="file" id="image" accept="image/*">
 
                 <label for="code">Mật mã</label>
-                <input type="password" id="code" placeholder="Mật mã">
+                <input type="password" id="code" placeholder="Mật mã lớp">
 
-                <input type="button" value="Tạo">
-            </div>
+                <p id="aiStatus" class="ai-status" role="status" aria-live="polite"></p>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="post-btn">Tạo</button>
+                    <button type="button" id="cancelEdit" class="post-btn secondary" hidden>Hủy sửa</button>
+                </div>
+            </form>
         </div>
 
     </div>
+
+    <script src="posts.js"></script>
 
 </body>
 </html>
