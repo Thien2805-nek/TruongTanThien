@@ -1,0 +1,333 @@
+
+/* ==============================
+   A9 AI CHATBOT
+================================ */
+
+#a9-chatbot {
+    --a9-blue: #2456a6;
+    --a9-dark: #142e59;
+    --a9-light: #eef4ff;
+
+    font-family: Arial, sans-serif;
+}
+
+/* Nút mở chatbot */
+
+#chatbot-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3978df, #173c7a);
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+    box-shadow: 0 6px 25px rgba(25, 65, 130, .35);
+    z-index: 9998;
+    transition: .3s;
+}
+
+#chatbot-toggle:hover {
+    transform: scale(1.1);
+}
+
+.chat-icon {
+    display: block;
+}
+
+.chat-notification {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 12px;
+    height: 12px;
+    background: #42d99b;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+/* Khung chat */
+
+.chat-window {
+    position: fixed;
+    right: 25px;
+    bottom: 105px;
+    width: 370px;
+    height: 540px;
+    max-height: calc(100vh - 130px);
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 45px rgba(0, 0, 0, .2);
+    display: none;
+    flex-direction: column;
+    z-index: 9999;
+    animation: chatAppear .25s ease;
+}
+
+.chat-window.active {
+    display: flex;
+}
+
+@keyframes chatAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+
+.chat-header {
+    background: linear-gradient(120deg, #193b75, #2862b5);
+    color: white;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bot-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.bot-info {
+    flex: 1;
+}
+
+.bot-info h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.bot-info p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    color: #d7e5ff;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #4de2a0;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+#chatbot-close {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Nội dung tin nhắn */
+
+.chat-content {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+    background: #f5f7fc;
+}
+
+.chat-date {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.message {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.message-avatar {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background: #2456a6;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+
+.message-bubble {
+    max-width: 80%;
+    padding: 12px 14px;
+    border-radius: 5px 15px 15px 15px;
+    background: white;
+    color: #24344d;
+    font-size: 13px;
+    line-height: 1.6;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    overflow-wrap: anywhere;
+}
+
+.message-bubble p {
+    margin: 5px 0;
+}
+
+.message-time {
+    display: block;
+    font-size: 10px;
+    color: #9ca3af;
+    margin-top: 7px;
+}
+
+.user-message .message-bubble {
+    background: #2456a6;
+    color: white;
+    border-radius: 15px 5px 15px 15px;
+}
+
+.user-message .message-time {
+    color: #d5e4ff;
+    text-align: right;
+}
+
+/* Câu hỏi gợi ý */
+
+.suggestion-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0 15px 36px;
+}
+
+.suggestion-area p {
+    font-size: 12px;
+    color: #718096;
+    margin: 0 0 3px;
+}
+
+.suggestion {
+    text-align: left;
+    background: white;
+    color: #2456a6;
+    border: 1px solid #dce6f5;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.suggestion:hover {
+    background: #eaf1ff;
+    border-color: #2456a6;
+}
+
+/* Ô nhập */
+
+.chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    background: white;
+    border-top: 1px solid #edf0f5;
+}
+
+#chat-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #e1e7f0;
+    background: #f7f9fc;
+    outline: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+#chat-input:focus {
+    border-color: #3978df;
+}
+
+#chat-send {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #2456a6;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#chat-send:hover {
+    background: #173c7a;
+    transform: scale(1.05);
+}
+
+.chat-footer {
+    text-align: center;
+    padding: 8px;
+    font-size: 10px;
+    color: #9ca3af;
+    background: white;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    #chatbot-toggle {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .chat-window {
+        width: calc(100% - 24px);
+        height: min(540px, calc(100dvh - 100px));
+        right: 12px;
+        bottom: 90px;
+    }
+}
+/* ==============================
+   CHATBOT VISIBILITY FIX
+================================ */
+
+#a9-chatbot .chat-window {
+    display: none;
+}
+
+#a9-chatbot .chat-window.active {
+    display: flex;
+}
+
+#a9-chatbot #chatbot-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#a9-chatbot .chat-content {
+    display: block;
+}

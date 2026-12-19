@@ -9,36 +9,28 @@
     <title>Trang chủ</title>
 
     <link rel="stylesheet" href="index.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-    <script>
-        // =========================
-        // SETTINGS MENU
-        // =========================
+    <link rel="stylesheet" href="chatbot.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        // SETTINGS MENU
         function toggleSettings() {
             document.getElementById("settingsMenu").classList.toggle("show");
         }
 
-        // =========================
         // LOG OUT
-        // =========================
-
         function logout() {
             if (confirm("Bạn có chắc chắn muốn đăng xuất?")) {
                 localStorage.removeItem("currentUser");
-
                 alert("Đăng xuất thành công!");
-
                 window.location.href = "Signin.html";
             }
         }
 
-        // =========================
         // OPEN PROFILE
-        // =========================
-
         function openProfile() {
             const currentUser = JSON.parse(
                 localStorage.getItem("currentUser")
@@ -74,22 +66,15 @@
             document.getElementById("confirmPassword").value = "";
 
             document.getElementById("profileOverlay").classList.add("show");
-
             document.getElementById("settingsMenu").classList.remove("show");
         }
 
-        // =========================
         // SHOW PASSWORD FORM
-        // =========================
-
         function showPasswordForm() {
             document.getElementById("changePasswordForm").style.display = "block";
         }
 
-        // =========================
         // SHOW / HIDE PASSWORD
-        // =========================
-
         function togglePassword(inputId, button) {
             const input = document.getElementById(inputId);
 
@@ -102,10 +87,7 @@
             }
         }
 
-        // =========================
         // SAVE NEW PASSWORD
-        // =========================
-
         function saveNewPassword() {
             const currentUser = JSON.parse(
                 localStorage.getItem("currentUser")
@@ -162,30 +144,124 @@
             document.getElementById("changePasswordForm").style.display = "none";
         }
 
-        // =========================
         // CLOSE PROFILE
-        // =========================
-
         function closeProfile() {
             document.getElementById("profileOverlay").classList.remove("show");
         }
     </script>
 
     <script>
-    // Chưa đăng nhập thì chuyển sang trang đăng ký / đăng nhập
-    if (!localStorage.getItem("currentUser")) {
-        const users = JSON.parse(localStorage.getItem("users")) || [];
+        // Chưa đăng nhập thì chuyển sang trang đăng ký / đăng nhập
+        if (!localStorage.getItem("currentUser")) {
+            const users = JSON.parse(localStorage.getItem("users")) || [];
 
-        if (users.length === 0) {
-            window.location.replace("Signup.html");
-        } else {
-            window.location.replace("Signin.html");
+            if (users.length === 0) {
+                window.location.replace("Signup.html");
+            } else {
+                window.location.replace("Signin.html");
+            }
         }
-    }
-</script>
+    </script>
 </head>
 
 <body>
+
+    <!-- ================= A9 CHATBOT ================= -->
+
+    <div id="a9-chatbot">
+
+        <button id="chatbot-toggle" aria-label="Mở chatbot" type="button">
+            <span class="chat-icon">✦</span>
+            <span class="chat-notification"></span>
+        </button>
+
+        <section class="chat-window" id="chat-window">
+
+            <header class="chat-header">
+
+                <div class="bot-avatar">✦</div>
+
+                <div class="bot-info">
+                    <h3>A9 AI Assistant</h3>
+                    <p><span class="online-dot"></span> Trợ lý ảo lớp A9</p>
+                </div>
+
+                <button id="chatbot-close" type="button" aria-label="Đóng chatbot">
+                    ×
+                </button>
+
+            </header>
+
+            <div class="chat-content" id="chat-content">
+
+                <div class="chat-date">TRỢ LÝ ẢO A9</div>
+
+                <div class="message bot-message">
+                    <div class="message-avatar">✦</div>
+
+                    <div class="message-bubble">
+                        <strong>Xin chào! 👋</strong>
+
+                        <p>
+                            Mình là A9 AI Assistant.
+                            Bạn muốn tìm hiểu điều gì về lớp A9?
+                        </p>
+
+                        <span class="message-time">Vừa xong</span>
+                    </div>
+                </div>
+
+                <div class="suggestion-area" id="chatbotSuggestions">
+
+                    <p>Bạn có thể hỏi mình về:</p>
+
+                    <button class="suggestion" type="button"
+                        data-question="A9 có những thành tích gì?">
+                        🏆 Thành tích của lớp
+                    </button>
+
+                    <button class="suggestion" type="button"
+                        data-question="Các hoạt động của A9">
+                        🎉 Các hoạt động của A9
+                    </button>
+
+                    <button class="suggestion" type="button"
+                        data-question="Những sự kiện nào đã diễn ra?">
+                        📅 Những sự kiện đã diễn ra
+                    </button>
+
+                    <button class="suggestion" type="button"
+                        data-question="Website có những chức năng gì?">
+                        🌐 Chức năng website
+                    </button>
+
+                </div>
+
+            </div>
+
+            <form class="chat-input-area" id="chat-form">
+
+                <input
+                    type="text"
+                    id="chat-input"
+                    placeholder="Nhập câu hỏi của bạn..."
+                    autocomplete="off"
+                >
+
+                <button type="submit" id="chat-send">
+                    ➤
+                </button>
+
+            </form>
+
+            <div class="chat-footer">
+                A9 AI Assistant · Made for A9
+            </div>
+
+        </section>
+
+    </div>
+
 
     <!-- ================= SETTINGS ================= -->
 
@@ -275,14 +351,10 @@
             <h2>Edit Profile</h2>
 
             <label>Name</label>
-
             <input type="text" id="profileName" readonly>
 
-
             <label>Email</label>
-
             <input type="email" id="profileEmail" readonly>
-
 
             <label>Password</label>
 
@@ -297,12 +369,10 @@
 
             </div>
 
-
             <button type="button" class="change-password-btn"
                 onclick="showPasswordForm()">
                 Change Password
             </button>
-
 
             <!-- CHANGE PASSWORD FORM -->
 
@@ -321,7 +391,6 @@
 
                 </div>
 
-
                 <label>Confirm New Password</label>
 
                 <div class="password-wrapper">
@@ -335,14 +404,12 @@
 
                 </div>
 
-
                 <button type="button" class="save-password-btn"
                     onclick="saveNewPassword()">
                     Save Password
                 </button>
 
             </div>
-
 
             <button type="button" class="cancel-btn"
                 onclick="closeProfile()">
@@ -352,6 +419,12 @@
         </div>
 
     </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="a9-data.js"></script>
+    <script src="chatbot.js"></script>
 
 </body>
 </html>
